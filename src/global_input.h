@@ -103,7 +103,7 @@ private:
         #ifdef __linux__
             const char* wayland = std::getenv("WAYLAND_DISPLAY");
             if (wayland) {
-                godot::print_line("Wayland detected, skipping global inputs for now.");
+                UtilityFunctions::print("Wayland detected, skipping global inputs for now.");
                 backend = Ref<DummyGlobalInput>(memnew(DummyGlobalInput));
                 active_backend = BACKEND_DUMMY;
                 return;

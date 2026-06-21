@@ -32,7 +32,7 @@ public:
 
         running = true;
         key_maps->get_platform_key_mapping(key_map);
-        hook_thread = std::thread(&poll_input, this);
+        hook_thread = std::thread(&WindowsGlobalInput::poll_input, this);
     }
 
     void stop(){

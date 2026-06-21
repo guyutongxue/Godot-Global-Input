@@ -69,7 +69,7 @@ void GlobalInput::set_backend(const String &backend_name) {
         hook_started = true;
         backend->start();
     } 
-    else godot::print_line("Invalid Backend");
+    else UtilityFunctions::print("Invalid Backend");
 }
 
 String GlobalInput::get_backend() { return selected_backend; }
@@ -83,7 +83,7 @@ void GlobalInput::start_hook() {
         hook_started = true;
         backend->start();
     } 
-    else godot::print_line("Invalid Backend");
+    else UtilityFunctions::print("Invalid Backend");
 }
 
 void GlobalInput::stop_hook() {

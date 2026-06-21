@@ -122,7 +122,7 @@ private:
         closedir(dir);
 
         if (best_fd >= 0) {
-            print_line(
+            UtilityFunctions::print(
                 "Global Input: Opened keyboard device with score: " +
                 String::num(best_score));
         }
@@ -154,17 +154,17 @@ public:
 
         #ifdef __linux__
         keyboard_fd = open_keyboard_device();
-        if (keyboard_fd < 0) godot::print_line("Failed to open keyboard device.");
+        if (keyboard_fd < 0) UtilityFunctions::print("Failed to open keyboard device.");
 
         mice_fd = open("/dev/input/mice", O_RDONLY | O_NONBLOCK);
-        if (mice_fd < 0) godot::print_line("Failed to open mouse device /dev/input/mice.");
+        if (mice_fd < 0) UtilityFunctions::print("Failed to open mouse device /dev/input/mice.");
 
         if (keyboard_fd >= 0 || mice_fd >= 0) {
             running = true;
             hook_thread = std::thread(&LinuxGlobalInput::poll_input, this);
         }
         else{
-            godot::print_line("Something went wrong. UGHHHH WORK I BEG YOU.");
+            UtilityFunctions::print("Something went wrong. UGHHHH WORK I BEG YOU.");
         }
         #endif
     }
